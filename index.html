@@ -23,12 +23,12 @@ main{padding:12px}
 .hideMobile{display:none}
 #mobileMenuBtn{display:grid;place-items:center;width:42px;height:42px;padding:0;margin-right:8px;border:1px solid #3a4042;border-radius:10px;background:#151819;color:#fff;font-size:21px;line-height:1;flex:none}
 #mobileMenuBtn span{display:block;transform:translateY(-1px)}
-nav#nav{position:fixed;left:0;top:68px;bottom:0;width:min(290px,86vw);height:auto;display:block;overflow-y:auto;overflow-x:hidden;z-index:120;background:#101213;border-right:1px solid #343a3c;border-bottom:0;padding:12px 10px 24px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 28px rgba(0,0,0,.35)}
+nav#nav{position:fixed;left:0;top:88px;bottom:0;width:min(290px,86vw);height:auto;display:block;overflow-y:auto;overflow-x:hidden;z-index:120;background:#101213;border-right:1px solid #343a3c;border-bottom:0;padding:12px 10px 24px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 28px rgba(0,0,0,.35)}
 nav#nav.menu-open{transform:translateX(0)}
 nav#nav button{display:block;width:100%;min-width:0;margin:3px 0;padding:12px 13px;text-align:left;border:1px solid transparent;border-radius:9px;font-size:14px;white-space:normal;color:#cdd1d2}
 nav#nav button.active{background:#1b1e20;color:#fff;border-color:#3a4042;box-shadow:inset 3px 0 0 var(--accent)}
 nav#nav .navSection{display:block;margin:18px 8px 6px;font-size:10px}
-#mobileMenuOverlay{position:fixed;inset:68px 0 0;background:rgba(0,0,0,.55);z-index:110;display:none}
+#mobileMenuOverlay{position:fixed;inset:88px 0 0;background:rgba(0,0,0,.55);z-index:110;display:none}
 #mobileMenuOverlay.show{display:block}
 body.menu-open{overflow:hidden}
 .grid{grid-template-columns:repeat(2,1fr)}
@@ -406,7 +406,7 @@ main{max-width:none!important;padding:30px 34px 40px!important}
 </style>
 </head>
 <body>
-<header><div class="brand"><button id="mobileMenuBtn" class="noPrint" aria-label="Abrir menu"><span>☰</span></button><img class="headerLogo" src="logo-wr-garagem.png" alt="Logo WR Garagem"><div><h1>WR Garagem</h1><small id="today"></small></div></div><div class="userbar"><span id="userEmail" class="muted"></span><button class="ghost noPrint" id="logoutBtn">Sair</button></div></header>
+<header><div class="brand"><button id="mobileMenuBtn" class="noPrint" aria-label="Abrir menu"><span>☰</span></button><img class="headerLogo" src="wr_garagem_logo_alta_resolucao.png" alt="Logo WR Garagem"><div><h1>WR Garagem</h1><small id="today"></small></div></div><div class="userbar"><span id="userEmail" class="muted"></span><button class="ghost noPrint" id="logoutBtn">Sair</button></div></header>
 <div id="mobileMenuOverlay" class="noPrint"></div>
 <div class="wrap"><nav id="nav" class="noPrint">
 <div class="navSection">Operação</div><button data-page="dashboard" class="active">📊 Início</button><button data-page="os">🔧 Ordens de Serviço</button><button data-page="historico">📋 Histórico</button><button data-page="whatsapp">💬 WhatsApp</button>
@@ -1197,7 +1197,7 @@ async function viewOS(id){
   $('app').innerHTML=`
   <div class="noPrint osTopActions"><button class="secondary" onclick="historico()">← Voltar</button><div class="osActionGroup"><div class="osActionGroupLabel">AÇÕES PRINCIPAIS</div><div class="osActionMain"><button class="primary" onclick="editarOS('${o.id}')">✏️ Editar</button><button class="primary" onclick="openWhatsAppComposer('${o.id}')">📱 WhatsApp</button><button class="primary" onclick="openOSPdfForIOS()">📄 PDF</button></div><div class="osActionSecondaryWrap"><div class="osActionGroupLabel">OUTRAS AÇÕES</div><div class="osActionSecondary"><button class="secondary" onclick="sendForApproval('${o.id}')">✅ Aprovação</button><button class="secondary" onclick="shareClientOS('${o.id}')">🔗 Link do cliente</button><button class="danger" onclick="excluirOS('${o.id}')">🗑️ Excluir</button></div></div></div>
   <div class="osHeaderCard panel">
-    <div class="osBrandLine"><img src="logo-wr-garagem.png" alt="WR Garagem"><div><b>WR Garagem</b><span>Manutenção • Confiança • Performance</span></div></div>
+    <div class="osBrandLine"><img src="wr_garagem_logo_alta_resolucao.png" alt="WR Garagem"><div><b>WR Garagem</b><span>Manutenção • Confiança • Performance</span></div></div>
     <div class="osHeaderTop"><div><div class="osEyebrow">ORDEM DE SERVIÇO</div><h1 class="osNumber">${esc(osLabel(o.numero))}</h1><div class="muted">Aberta em ${o.created_at?new Date(o.created_at).toLocaleDateString('pt-BR'):'—'}</div></div><div class="osCurrentStatus ${osStatusClass(o.status)}">${esc(o.status||'Orçamento')}</div></div>
     <div class="osPeopleGrid"><div class="osInfoCard"><div class="osCardLabel">👤 CLIENTE</div><strong>${esc(o.clientes?.nome||'Não informado')}</strong><div class="muted">📱 ${esc(o.clientes?.telefone||'Telefone não informado')}</div></div><div class="osInfoCard"><div class="osCardLabel">🚗 VEÍCULO</div><strong>${esc([o.veiculos?.marca,o.veiculos?.modelo,o.veiculos?.ano].filter(Boolean).join(' ')||'Não informado')}</strong><div class="muted">Placa: <b>${esc(o.veiculos?.placa||'—')}</b> · KM: <b>${esc(o.km_entrada??'—')}</b></div><div class="muted">Previsão de entrega: <b>${esc(o.previsao_entrega?new Date(o.previsao_entrega+'T00:00:00').toLocaleDateString('pt-BR'):'A definir')}</b></div></div></div>
     <div class="osTimeline"><div class="osTimelineTitle">EVOLUÇÃO DA OS</div><div class="osMobileCurrent">Etapa atual: <strong>${esc(o.status||"Orçamento")}</strong></div><div class="osSteps">${osStatusSteps(o.status)}</div>${o.status==='Cancelada'?'<div class="osCancelled">❌ OS CANCELADA</div>':''}</div>
@@ -1213,7 +1213,7 @@ async function viewOS(id){
     <div class="osTextGrid">${diagnosticViewHTML(o.diagnostico)}<div class="osTextBlock"><div class="osCardLabel">📝 OBSERVAÇÕES</div><p>${esc(o.observacoes||'Nenhuma observação registrada.')}</p></div></div>
   </div>
   <div class="panel photosPanel" style="margin-top:16px"><div style="margin-bottom:14px"><h3 style="margin:0">📸 Evolução do serviço</h3><div class="muted">Adicione as fotos separadas por etapa. Você pode colocar as legendas depois.</div></div><div id="photoGrid" class="photoGrid"></div></div>
-  <div class="printOnly printHeader"><img src="logo-wr-garagem.png" class="osLogo" alt="WR Garagem"><div><h1>WR Garagem</h1><small>Manutenção • Confiança • Performance</small></div></div>
+  <div class="printOnly printHeader"><img src="wr_garagem_logo_alta_resolucao.png" class="osLogo" alt="WR Garagem"><div><h1>WR Garagem</h1><small>Manutenção • Confiança • Performance</small></div></div>
   <div class="printOnly osPrintMeta"><h2>Ordem de Serviço ${esc(osLabel(o.numero))}</h2><p><b>Cliente:</b> ${esc(o.clientes?.nome)} &nbsp; <b>Telefone:</b> ${esc(o.clientes?.telefone)}</p><p><b>Veículo:</b> ${esc([o.veiculos?.marca,o.veiculos?.modelo,o.veiculos?.ano].filter(Boolean).join(' '))} &nbsp; <b>Placa:</b> ${esc(o.veiculos?.placa)} &nbsp; <b>KM:</b> ${esc(o.km_entrada)}</p><p><b>Status:</b> ${esc(o.status)} &nbsp; <b>Pagamento:</b> ${esc(pay.label)}</p></div>`;
   await renderPhotos(o.id)
 }
@@ -1310,7 +1310,7 @@ async function sendForApproval(id){
   }catch(e){alert('Não foi possível enviar para aprovação: '+e.message)}
 }
 async function shareClientOS(id){try{let q=await sb.from('ordens_servico').select('id,numero,public_token,clientes(nome,telefone)').eq('id',id).single();if(q.error)throw q.error;let o=q.data;let token=o.public_token;if(!token){if(window.crypto?.randomUUID)token=crypto.randomUUID().replace(/-/g,'');else{let a=new Uint8Array(24);crypto.getRandomValues(a);token=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}let u=await sb.from('ordens_servico').update({public_token:token}).eq('id',id).eq('oficina_id',oficina.id);if(u.error)throw u.error}let cfg=getCfg();if(!cfg?.key)return alert('A Publishable Key não está configurada neste aparelho.');let link=location.origin+'/cliente.html?cliente='+encodeURIComponent(token)+'&k='+encodeURIComponent(cfg.key);let phone=String(o.clientes?.telefone||'').replace(/\D/g,'');if(phone.length<=11&&phone)phone='55'+phone;let msg='Olá! Aqui está o link para acompanhar sua Ordem de Serviço da WR Garagem: '+link;if(navigator.clipboard)try{await navigator.clipboard.writeText(link)}catch{}if(phone){window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')}else alert('Link criado e copiado: '+link)}catch(e){alert('Não foi possível gerar o link: '+e.message)}}
-async function initPublic(){let p=new URLSearchParams(location.search),token=p.get('cliente');if(!token)return;document.body.classList.add('publicMode');$('nav').classList.add('hidden');$('loginModal').classList.add('hidden');$('logoutBtn').classList.add('hidden');$('userEmail').textContent='';$('app').innerHTML='<div class="publicPage"><div class="publicBrand"><img src="logo-wr-garagem.png" alt="WR Garagem"><h2>Acompanhamento da Ordem de Serviço</h2><div class="muted">Carregando informações...</div></div></div>';try{let r=await fetch('https://tywamxvzbwaogepldnuc.supabase.co/functions/v1/portal-os?token='+encodeURIComponent(token));let data=await r.json();if(!r.ok)throw new Error(data?.error||'Não foi possível carregar esta OS.');if(!data)return renderPublicError('Link inválido ou expirado.');data._token=token;renderPublicOS(data)}catch(e){console.error(e);renderPublicError(e.message||'Não foi possível carregar esta OS.')} }
+async function initPublic(){let p=new URLSearchParams(location.search),token=p.get('cliente');if(!token)return;document.body.classList.add('publicMode');$('nav').classList.add('hidden');$('loginModal').classList.add('hidden');$('logoutBtn').classList.add('hidden');$('userEmail').textContent='';$('app').innerHTML='<div class="publicPage"><div class="publicBrand"><img src="wr_garagem_logo_alta_resolucao.png" alt="WR Garagem"><h2>Acompanhamento da Ordem de Serviço</h2><div class="muted">Carregando informações...</div></div></div>';try{let r=await fetch('https://tywamxvzbwaogepldnuc.supabase.co/functions/v1/portal-os?token='+encodeURIComponent(token));let data=await r.json();if(!r.ok)throw new Error(data?.error||'Não foi possível carregar esta OS.');if(!data)return renderPublicError('Link inválido ou expirado.');data._token=token;renderPublicOS(data)}catch(e){console.error(e);renderPublicError(e.message||'Não foi possível carregar esta OS.')} }
 function renderPublicError(msg){$('app').innerHTML='<div class="publicPage"><div class="panel"><h2>WR Garagem</h2><p>'+esc(msg)+'</p><p class="muted">Peça à oficina um novo link de acompanhamento.</p></div></div>'}
 function openPublicPhoto(url,caption){
   const old=$('publicPhotoLightbox');if(old)old.remove();
@@ -1338,7 +1338,7 @@ function renderPublicOS(o){
   let approvalBox='<div class="panel publicApproval" style="margin-top:14px"><h3>📋 Acompanhamento do orçamento</h3><p>Este portal é somente para consulta. Para aprovar, recusar ou solicitar alterações no orçamento, entre em contato diretamente com a WR Garagem.</p>'+(decision!=='Pendente'?'<p><b>Status:</b> '+esc(decision)+'</p>':'')+(o.cliente_decisao_em?'<p class="muted">Registrado em: '+esc(new Date(o.cliente_decisao_em).toLocaleString('pt-BR'))+'</p>':'')+(o.cliente_recusa_motivo?'<p><b>Motivo:</b> '+esc(o.cliente_recusa_motivo)+'</p>':'');
 
   window.publicOSToken=o._token||new URLSearchParams(location.search).get('cliente');
-  $('app').innerHTML='<div class="publicPage"><div class="publicBrand"><img src="logo-wr-garagem.png" alt="WR Garagem"><h2>'+esc(o.oficina_nome||'WR Garagem')+'</h2><div class="muted">Acompanhamento da Ordem de Serviço '+esc(osLabel(o.numero))+'</div><div class="publicStatus">'+esc(o.status||'Orçamento')+'</div></div>'+
+  $('app').innerHTML='<div class="publicPage"><div class="publicBrand"><img src="wr_garagem_logo_alta_resolucao.png" alt="WR Garagem"><h2>'+esc(o.oficina_nome||'WR Garagem')+'</h2><div class="muted">Acompanhamento da Ordem de Serviço '+esc(osLabel(o.numero))+'</div><div class="publicStatus">'+esc(o.status||'Orçamento')+'</div></div>'+
   '<div class="panel"><h3>🚗 Seu veículo</h3><p><b>'+esc([o.veiculo?.marca,o.veiculo?.modelo,o.veiculo?.ano].filter(Boolean).join(' '))+'</b></p><p>Placa: <b>'+esc(o.veiculo?.placa||'')+'</b> &nbsp; • &nbsp; KM: <b>'+esc(o.km_entrada||o.veiculo?.km||'')+'</b></p><p>Previsão de entrega: <b>'+esc(o.previsao_entrega||'A definir')+'</b></p></div>'+
   '<div class="panel" style="margin-top:14px"><h3>👤 Cliente</h3><p>'+esc(o.cliente?.nome||'')+'</p></div>'+
   '<div class="panel" style="margin-top:14px"><h3>🔩 PEÇAS / PRODUTOS</h3><div class="tablewrap"><table><tr><th>Peça</th><th>Qtd.</th><th>Valor</th></tr>'+
@@ -1418,7 +1418,7 @@ async function printVehicleLabel(vehicleId){
     const portalLink=await getClientPortalLink(selectedOS);
     const c=data.clientes.find(x=>String(x.id)===String(v.cliente_id));
     const qr='https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data='+encodeURIComponent(portalLink);
-    const logo=location.origin+'/logo-wr-garagem.png';
+    const logo=location.origin+'/wr_garagem_logo_alta_resolucao.png';
     const vehicle=[v.marca,v.modelo,v.ano].filter(Boolean).join(' ');
     const escPrint=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const w=window.open('','_blank');
@@ -1632,7 +1632,7 @@ function printHTMLInNewWindow(html){
 
 async function printOS(){
   const base=new URL(location.href);
-  const logoUrl=new URL('logo-wr-garagem.png',location.href).href;
+  const logoUrl=new URL('wr_garagem_logo_alta_resolucao.png',location.href).href;
   const printCSS=`<style>
     @page{size:A4;margin:12mm}
     *{box-sizing:border-box}
@@ -2260,4 +2260,25 @@ header .brand>div{display:none!important}
 }
 .publicBrand h2{font-size:clamp(20px,3vw,27px)!important;margin:8px 0!important}
 
+
+/* Cabeçalho WR Garagem — logomarca em alta resolução, com destaque */
+header{height:88px!important}
+header .brand{gap:12px!important}
+header .headerLogo{
+  width:min(220px,54vw)!important;
+  height:76px!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  image-rendering:auto;
+  filter:drop-shadow(0 2px 9px rgba(0,0,0,.55));
+}
+@media(max-width:800px){
+  header{height:84px!important}
+  header .headerLogo{width:min(195px,52vw)!important;height:68px!important}
+  nav#nav{top:84px!important}
+  #mobileMenuOverlay{inset:84px 0 0!important}
+}
+@media(max-width:380px){
+  header .headerLogo{width:min(170px,49vw)!important;height:60px!important}
+}
 </style>
