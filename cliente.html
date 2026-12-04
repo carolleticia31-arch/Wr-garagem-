@@ -2,6 +2,12 @@
 :root{--bg:#0d0f10;--panel:#151819;--line:#2b3032;--text:#f2f3f3;--muted:#9ba2a5;--accent:#d7a84b;--danger:#d85d5d}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
 main{max-width:900px;margin:0 auto;padding:18px}.publicBrand{text-align:center;padding:18px 0}.publicBrand img{width:190px;max-width:70%;height:92px;object-fit:contain}.publicStatus{font-size:16px;padding:8px 12px;border-radius:999px;display:inline-block;background:#272b2c;margin:6px 0 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}.muted{color:var(--muted);font-size:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:#bfc4c6;background:#191c1d}td{color:#e8e9e9}.total{text-align:right;font-size:21px;font-weight:800;padding-top:14px}.publicPhotoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.publicPhoto{background:#151819;border:1px solid var(--line);border-radius:10px;overflow:hidden}.publicPhoto img{width:100%;height:180px;object-fit:cover;display:block}.publicPhoto div{padding:8px;font-size:12px;color:#ddd}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}button{cursor:pointer;border:0;border-radius:7px;padding:12px 14px;font-weight:700}.primary{background:var(--accent);color:#111}.danger{background:#5b2424;color:#fff;border:1px solid #8d3a3a!important}textarea{width:100%;padding:11px;border:1px solid #3a4042;border-radius:7px;background:#0f1112;color:#f1f2f2}.publicApproval{border-color:var(--accent)}
+
+/* Marca WR Garagem em destaque no portal do cliente */
+.publicBrand{padding:28px 18px 26px!important}
+.publicBrand img{width:min(330px,90%)!important;max-width:90%!important;height:150px!important;object-fit:contain!important;filter:drop-shadow(0 4px 14px rgba(229,27,43,.16))}
+@media(max-width:480px){.publicBrand img{width:min(290px,92%)!important;height:132px!important}}
+
 </style>
 <style id="wr-v323-portal">
 .publicPhotoEvolutionSection{margin-top:16px}
