@@ -2228,4 +2228,36 @@ if(new URLSearchParams(location.search).get('cliente'))initPublic();else init();
 }
 
 
-.financeClickable{cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}.financeClickable:hover{transform:translateY(-1px);border-color:rgba(215,168,75,.55);background:#191c1d}</style>
+.financeClickable{cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}.financeClickable:hover{transform:translateY(-1px);border-color:rgba(215,168,75,.55);background:#191c1d}
+/* Identidade visual WR Garagem — cabeçalho e portal */
+:root{--accent:#e51b2b}
+header{
+  background:linear-gradient(105deg,#080a0c 0%,#111820 62%,#090b0d 100%)!important;
+  border-bottom:1px solid #343b42!important;
+  box-shadow:0 5px 20px rgba(0,0,0,.22)!important;
+}
+header .brand{gap:14px!important}
+header .headerLogo{
+  width:158px!important;height:62px!important;max-width:42vw!important;
+  object-fit:contain!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));
+}
+header .brand>div{display:none!important}
+@media(max-width:800px){
+  header .headerLogo{width:142px!important;height:56px!important;max-width:43vw!important}
+  header .userbar .muted{display:none!important}
+}
+@media(max-width:380px){
+  header .headerLogo{width:126px!important;height:50px!important}
+}
+.publicBrand{
+  padding:25px 18px 22px!important;margin:12px auto 18px!important;
+  border:1px solid #303941!important;border-radius:18px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(229,27,43,.12),transparent 68%),linear-gradient(145deg,#151b20,#0e1216)!important;
+}
+.publicBrand img{
+  width:min(340px,88%)!important;max-width:88%!important;height:134px!important;
+  object-fit:contain!important;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));
+}
+.publicBrand h2{font-size:clamp(20px,3vw,27px)!important;margin:8px 0!important}
+
+</style>
