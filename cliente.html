@@ -22,6 +22,20 @@ main{max-width:900px;margin:0 auto;padding:18px}.publicBrand{text-align:center;p
   .publicPhotoGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .publicPhoto img{height:150px}
 }
+
+/* Identidade visual WR Garagem — portal do cliente */
+:root{--accent:#e51b2b}
+.publicBrand{
+  padding:25px 18px 22px!important;margin:12px auto 18px!important;
+  border:1px solid #303941!important;border-radius:18px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(229,27,43,.12),transparent 68%),linear-gradient(145deg,#151b20,#0e1216)!important;
+}
+.publicBrand img{
+  width:min(340px,88%)!important;max-width:88%!important;height:134px!important;
+  object-fit:contain!important;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));
+}
+.publicBrand h2{font-size:clamp(20px,3vw,27px)!important;margin:8px 0!important}
+
 </style>
 </head><body><main id="app"></main>
 <script>
