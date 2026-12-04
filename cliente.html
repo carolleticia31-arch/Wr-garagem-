@@ -53,7 +53,7 @@ function getPublicParams(){
 async function initPublic(){
   const {token}=getPublicParams(); publicToken=token;
   if(!token)return renderError('Link inválido ou incompleto.');
-  $('app').innerHTML='<div class="publicBrand"><img src="logo-wr-garagem.png" alt="WR Garagem"><h2>Acompanhamento da Ordem de Serviço</h2><div class="muted">Carregando informações...</div></div>';
+  $('app').innerHTML='<div class="publicBrand"><img src="wr_garagem_logo_alta_resolucao.png" alt="WR Garagem"><h2>Acompanhamento da Ordem de Serviço</h2><div class="muted">Carregando informações...</div></div>';
   try{
     let r=await fetch(SUPABASE_URL+'/functions/v1/portal-os-v3?token='+encodeURIComponent(token));
     let data=await r.json();
@@ -64,7 +64,7 @@ async function initPublic(){
     renderOS(o);
   }catch(e){console.error(e);renderError(e.message||'Não foi possível carregar esta OS.');}
 }
-function renderError(msg){$('app').innerHTML='<div class="publicBrand"><img src="logo-wr-garagem.png" alt="WR Garagem"><h2>WR Garagem</h2></div><div class="panel"><h3>Não foi possível abrir a OS</h3><p>'+esc(msg)+'</p><p class="muted">Peça à oficina um novo link de acompanhamento.</p></div>'}
+function renderError(msg){$('app').innerHTML='<div class="publicBrand"><img src="wr_garagem_logo_alta_resolucao.png" alt="WR Garagem"><h2>WR Garagem</h2></div><div class="panel"><h3>Não foi possível abrir a OS</h3><p>'+esc(msg)+'</p><p class="muted">Peça à oficina um novo link de acompanhamento.</p></div>'}
 
 function photoStage(desc){
   const raw=String(desc||'').trim();
@@ -104,7 +104,7 @@ function renderOS(o){
   let itens=[...pecas.map(x=>({tipo:'Peça',nome:x.nome,qtd:x.quantidade,valor:x.preco_unitario})),...servicos.map(x=>({tipo:'Serviço',nome:x.nome,qtd:x.quantidade,valor:x.preco_unitario}))];
   let decision=o.aprovacao_status||'Pendente';
   let approval='<div class="panel publicApproval"><h3>📋 Acompanhamento do orçamento</h3><p>Este portal é somente para consulta. Para aprovar, recusar ou solicitar alterações no orçamento, entre em contato diretamente com a WR Garagem.</p>'+(decision!=='Pendente'?'<p><b>Status:</b> '+esc(decision)+'</p>':'')+(o.cliente_decisao_em?'<p class="muted">Registrado em: '+esc(new Date(o.cliente_decisao_em).toLocaleString('pt-BR'))+'</p>':'')+(o.cliente_recusa_motivo?'<p><b>Motivo:</b> '+esc(o.cliente_recusa_motivo)+'</p>':'')+'</div>';
-  $('app').innerHTML='<div class="publicBrand"><img src="logo-wr-garagem.png" alt="WR Garagem"><h2>'+esc(o.oficina_nome||'WR Garagem')+'</h2><div class="muted">Acompanhamento da Ordem de Serviço '+esc(osLabel(o.numero))+'</div><div class="publicStatus">'+esc(o.status||'Orçamento')+'</div></div>'+
+  $('app').innerHTML='<div class="publicBrand"><img src="wr_garagem_logo_alta_resolucao.png" alt="WR Garagem"><h2>'+esc(o.oficina_nome||'WR Garagem')+'</h2><div class="muted">Acompanhamento da Ordem de Serviço '+esc(osLabel(o.numero))+'</div><div class="publicStatus">'+esc(o.status||'Orçamento')+'</div></div>'+
   '<div class="panel"><h3>🚗 Seu veículo</h3><p><b>'+esc([o.veiculo?.marca,o.veiculo?.modelo,o.veiculo?.ano].filter(Boolean).join(' '))+'</b></p><p>Placa: <b>'+esc(o.veiculo?.placa||'')+'</b> &nbsp; • &nbsp; KM: <b>'+esc(o.km_entrada||o.veiculo?.km||'')+'</b></p><p>Previsão de entrega: <b>'+esc(o.previsao_entrega||'A definir')+'</b></p></div>'+
   '<div class="panel"><h3>👤 Cliente</h3><p>'+esc(o.cliente?.nome||'')+'</p></div>'+
   '<div class="panel portalItemSection"><h3>🔩 PEÇAS / PRODUTOS</h3><div class="tablewrap"><table><tr><th>Peça</th><th>Qtd.</th><th>Valor</th></tr>'+ (pecas.length?pecas.map(x=>'<tr><td>'+esc(x.nome||'Peça')+'</td><td>'+esc(x.quantidade)+'</td><td>'+money(Number(x.quantidade||0)*Number(x.preco_unitario||0))+'</td></tr>').join(''):'<tr><td colspan="3" class="muted">Nenhuma peça adicionada.</td></tr>') +'</table></div><div class="total">Subtotal de peças: '+money(pecas.reduce((a,x)=>a+Number(x.quantidade||0)*Number(x.preco_unitario||0),0))+'</div></div>'+
