@@ -848,7 +848,9 @@ async function financeiro(){
 }
 function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 async function registrarRecebimento(id){if(!(await ensureConnection()))return;const o=data.ordens.find(x=>x.id===id);if(!o)return toast('OS não encontrada.');const saldo=Math.max(0,Number(o.total||0)-Number(o.valor_pago||0));if(saldo<=0)return toast('Esta OS já está totalmente paga.');const raw=prompt(`Saldo da ${osLabel(o.numero)}: ${money(saldo)}\n\nInforme o valor recebido:`);if(raw===null)return;const valor=Number(String(raw).replace(',','.'));if(!Number.isFinite(valor)||valor<=0||valor>saldo)return alert('Informe um valor válido, até o saldo da OS.');const forma=prompt('Forma de pagamento:',o.forma_pagamento||'Pix')||o.forma_pagamento||'Outro';const novoPago=Number(o.valor_pago||0)+valor,status=novoPago>=Number(o.total||0)?'Pago':'Parcial';try{let r=await sb.rpc('registrar_recebimento_atomico_v1',{p_os_id:id,p_valor:valor,p_forma_pagamento:forma});if(r.error)throw r.error;data.ordens=await refresh('ordens_servico');toast('Recebimento registrado com sucesso!');financeiro()}catch(e){toast('Erro ao registrar recebimento: '+e.message)}}
-async function registrarDespesa(){
+async function registrarDespesa(id=null){
+  const editando=id?despesas.find(x=>String(x.id)===String(id)):null;
+  if(id&&!editando){toast('Despesa não encontrada.');return}
   if(!(await ensureConnection()))return;
   const antigo=$('despesaModal');if(antigo)antigo.remove();
   const osOptions=data.ordens.slice().sort((a,b)=>Number(b.numero||0)-Number(a.numero||0)).map(o=>`<option value="${esc(o.id)}">${esc(osLabel(o.numero))} — ${esc(clienteNome(o))}</option>`).join('');
@@ -869,7 +871,8 @@ async function registrarDespesa(){
   const fechar=()=>modal.remove();$('despesaCancelar').onclick=fechar;
   modal.addEventListener('click',e=>{if(e.target===modal)fechar()});
   $('despesaPrecisao').onchange=()=>{$('despesaData').type=$('despesaPrecisao').value==='mes'?'month':'date';$('despesaData').value=''};
-  $('despesaData').value=todayISO();
+  $('despesaData').value=editando?(editando.data_precisao==='mes'?(editando.data_lancamento||'').slice(0,7):(editando.data_lancamento||'')):todayISO();
+  if(editando){$('despesaPrecisao').value=editando.data_precisao||'dia';$('despesaData').type=$('despesaPrecisao').value==='mes'?'month':'date';$('despesaValor').value=String(editando.valor||'').replace('.',',');$('despesaCategoria').value=editando.categoria||'';$('despesaOS').value=editando.os_id||'';$('despesaDescricao').value=editando.descricao||'';$('despesaForma').value=editando.forma_pagamento||'';$('despesaSalvar').textContent='Salvar alterações'}
   $('despesaValor').focus();
   $('despesaSalvar').onclick=async()=>{
     const valor=Number(String($('despesaValor').value).trim().replace(/\s/g,'').replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
@@ -878,7 +881,7 @@ async function registrarDespesa(){
     if(!categoria){$('despesaErro').textContent='Selecione uma categoria.';$('despesaCategoria').focus();return}
     if(!dataInformada){$('despesaErro').textContent='Informe a data ou o mês/ano da despesa.';$('despesaData').focus();return}
     $('despesaSalvar').disabled=true;$('despesaErro').textContent='Salvando despesa…';
-    try{const r=await sb.from('lancamentos_financeiros').insert({oficina_id:oficina.id,tipo:'despesa',valor,data_lancamento:dataLancamento,data_precisao:precisao,forma_pagamento:forma,categoria,descricao,os_id:osId});if(r.error)throw r.error;fechar();toast('Despesa registrada!');financeiro()}
+    try{const dados={valor,data_lancamento:dataLancamento,data_precisao:precisao,forma_pagamento:forma,categoria,descricao,os_id:osId};const r=editando?await sb.from('lancamentos_financeiros').update(dados).eq('id',editando.id).eq('oficina_id',oficina.id):await sb.from('lancamentos_financeiros').insert({...dados,oficina_id:oficina.id,tipo:'despesa'});if(r.error)throw r.error;fechar();toast(editando?'Despesa atualizada!':'Despesa registrada!');financeiro()}
     catch(e){$('despesaErro').textContent='Erro ao registrar despesa: '+(e.message||e);$('despesaSalvar').disabled=false}
   };
 }
