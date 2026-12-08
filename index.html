@@ -397,9 +397,35 @@ main{max-width:none!important;padding:30px 34px 40px!important}
 .osTablePanel{background:linear-gradient(180deg,#111820,#0f151b);border:1px solid var(--wr-border);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.16)}.osModernTable{min-width:850px!important}.osModernTable th{background:#151d25!important;color:#b7c1c9!important;padding:16px 13px!important;font-size:12px!important;text-transform:none!important;border-bottom:1px solid #2c3741!important}.osModernTable td{background:#10171e!important;padding:14px 13px!important;color:#e6eaed!important;border-bottom:1px solid #25303a!important;font-size:13px!important}.osModernTable tbody tr:hover td{background:#162029!important}.osModernTable tbody tr:last-child td{border-bottom:0}.osModernTable td:first-child{color:#f5f7f8}.osActions{display:flex;gap:7px}.iconBtn{width:36px;height:36px;padding:0!important;border:1px solid #303b45!important;background:#151d25!important;color:#dce2e6!important;border-radius:7px!important;display:inline-grid!important;place-items:center!important}.iconBtn:hover{border-color:#586671!important;background:#202a33!important}.dangerIcon{color:#ff6666!important}.osPill{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 12px;border-radius:8px;border:1px solid;font-size:12px;font-weight:700;text-align:center;line-height:1.15}.osPill.blue{background:#12355c;border-color:#1d6ac1;color:#69b6ff}.osPill.yellow{background:#4b3914;border-color:#8b6a22;color:#ffd86a}.osPill.purple{background:#3b1b62;border-color:#7440b8;color:#d6a5ff}.osPill.green{background:#0d4b2b;border-color:#159451;color:#66e3a0}.osPill.red{background:#531b22;border-color:#bd3d4c;color:#ff8892}.osPill.gray{background:#252d34;border-color:#3b4650;color:#c5cdd3}.osTableFooter{display:flex;justify-content:space-between;align-items:center;padding:14px;color:#98a4ad;font-size:13px}.osPagination{display:flex;gap:7px;align-items:center}.osPagination .iconBtn{font-size:22px}.pageCurrent{width:36px;height:36px;border:1px solid var(--wr-orange)!important;background:var(--wr-orange)!important;color:#fff;border-radius:7px!important;font-weight:800}.osEmpty{padding:42px;text-align:center;color:#8e99a2}.osMobileCards{display:none}.osCard{background:#121920;border:1px solid var(--wr-border);border-radius:10px;padding:15px}.osCardTop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}.osCardGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.osCardGrid small{display:block;color:#78848e;font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.osCardGrid b{font-size:13px}.osCardActions{display:flex;gap:7px;margin-top:14px}.osCardActions button{flex:1}.hidden{display:none!important}
 @media(max-width:800px){header{height:68px!important}.wrap{min-height:calc(100vh - 68px)!important}nav#nav{top:68px!important;width:min(290px,88vw)!important}.sidebarBrand{padding-top:3px}main{padding:18px 14px 30px!important}.osHead{align-items:stretch;flex-direction:column;margin-bottom:18px}.osHead h2{font-size:27px!important}.osNewBtn{width:100%;height:50px}.osFilterGrid{grid-template-columns:1fr;gap:9px}.osFilterGrid select{height:48px!important}.osSearch{height:52px}.osDesktopTable{display:none}.osMobileCards{display:grid;gap:10px;padding:10px}.osTableFooter{padding:12px}.osTablePanel{border-radius:10px}.osCount{font-size:12px}}
 </style>
+
+<style id="wr-header-official-logo">
+/* Cabeçalho oficial WR Garagem — restaura a arte original sem alterar o arquivo da logo */
+header{height:86px!important;padding:0 18px!important}
+header .brand{display:flex!important;align-items:center!important;gap:14px!important;min-width:0}
+.headerLogoWrap{display:flex;align-items:center;min-width:0}
+.headerLogo{display:block;width:238px;height:72px;max-width:min(62vw,238px);object-fit:contain;object-position:left center}
+.headerLogoWrap #today{display:none!important}
+header .userbar{flex:none;gap:10px}
+@media(max-width:800px){
+  header{height:82px!important;padding:0 12px!important}
+  .wrap{min-height:calc(100vh - 82px)!important}
+  nav#nav{top:82px!important}
+  header .brand{gap:10px!important}
+  .headerLogo{width:205px;height:66px;max-width:calc(100vw - 155px)}
+  header .userbar span{display:none!important}
+  header .userbar .ghost{min-height:42px!important;padding:8px 12px!important}
+}
+@media(max-width:380px){
+  .headerLogo{width:175px;height:60px;max-width:calc(100vw - 145px)}
+  header{padding:0 9px!important}
+  header .brand{gap:7px!important}
+  header .userbar .ghost{padding:7px 9px!important}
+}
+</style>
+
 </head>
 <body>
-<header><div class="brand"><button id="mobileMenuBtn" class="noPrint" aria-label="Abrir menu"><span>☰</span></button><div class="logo">WR</div><div><h1>WR Garagem</h1><small id="today"></small></div></div><div class="userbar"><span id="userEmail" class="muted"></span><button class="ghost noPrint" id="logoutBtn">Sair</button></div></header>
+<header><div class="brand"><button id="mobileMenuBtn" class="noPrint" aria-label="Abrir menu"><span>☰</span></button><div class="headerLogoWrap"><img class="headerLogo" src="logo-wr-garagem.png" alt="WR Garagem - Oficina Automotiva"><small id="today" aria-hidden="true"></small></div></div><div class="userbar"><span id="userEmail" class="muted"></span><button class="ghost noPrint" id="logoutBtn">Sair</button></div></header>
 <div id="mobileMenuOverlay" class="noPrint"></div>
 <div class="wrap"><nav id="nav" class="noPrint">
 <div class="navSection">Operação</div><button data-page="dashboard" class="active">📊 Início</button><button data-page="os">🔧 Ordens de Serviço</button><button data-page="historico">📋 Histórico</button><button data-page="whatsapp">💬 WhatsApp</button>
