@@ -707,7 +707,7 @@ async function abrirOSFinanceiro(id){
 async function financeiro(){
   if(!(await ensureConnection()))return;
   let despesas=[],recebimentosLedger=[];
-  try{let r=await sb.from('lancamentos_financeiros').select('*').eq('oficina_id',oficina.id).eq('tipo','despesa').order('data_lancamento',{ascending:false});if(r.error)throw r.error;despesas=r.data||[]}catch(e){console.warn(e.message)}
+  try{let r=await sb.from('lancamentos_financeiros').select('*').eq('oficina_id',oficina.id).eq('tipo','despesa').order('data_lancamento',{ascending:false});if(r.error)throw r.error;despesas=r.data||[];window.__wrDespesas=despesas}catch(e){console.warn(e.message)}
   try{let r=await sb.from('lancamentos_financeiros').select('*').eq('oficina_id',oficina.id).eq('tipo','recebimento').order('data_lancamento',{ascending:false}).order('created_at',{ascending:false});if(r.error)throw r.error;recebimentosLedger=r.data||[]}catch(e){console.warn(e.message)}
 
   const hoje=new Date();
@@ -844,12 +844,12 @@ async function financeiro(){
   document.querySelectorAll('[data-fin-kpi]').forEach(el=>{el.onclick=()=>abrirDetalhes(el.dataset.finKpi)});
   document.querySelectorAll('[data-fin-month]').forEach(el=>{el.onclick=()=>{window.__wrFinanceiroMes=el.dataset.finMonth;financeiro()}});
   $('novoRecebimento').onclick=()=>{let id=prompt('Digite o número da OS para registrar recebimento (ex.: OS-00003):');if(!id)return;let n=String(id).replace(/[^0-9]/g,'');let o=data.ordens.find(x=>String(x.numero)===n||osLabel(x.numero)===String(id).toUpperCase());if(!o)return alert('OS não encontrada.');registrarRecebimento(o.id)};
-  $('novaDespesa').onclick=registrarDespesa;
+  $('novaDespesa').onclick=()=>registrarDespesa();
 }
 function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 async function registrarRecebimento(id){if(!(await ensureConnection()))return;const o=data.ordens.find(x=>x.id===id);if(!o)return toast('OS não encontrada.');const saldo=Math.max(0,Number(o.total||0)-Number(o.valor_pago||0));if(saldo<=0)return toast('Esta OS já está totalmente paga.');const raw=prompt(`Saldo da ${osLabel(o.numero)}: ${money(saldo)}\n\nInforme o valor recebido:`);if(raw===null)return;const valor=Number(String(raw).replace(',','.'));if(!Number.isFinite(valor)||valor<=0||valor>saldo)return alert('Informe um valor válido, até o saldo da OS.');const forma=prompt('Forma de pagamento:',o.forma_pagamento||'Pix')||o.forma_pagamento||'Outro';const novoPago=Number(o.valor_pago||0)+valor,status=novoPago>=Number(o.total||0)?'Pago':'Parcial';try{let r=await sb.rpc('registrar_recebimento_atomico_v1',{p_os_id:id,p_valor:valor,p_forma_pagamento:forma});if(r.error)throw r.error;data.ordens=await refresh('ordens_servico');toast('Recebimento registrado com sucesso!');financeiro()}catch(e){toast('Erro ao registrar recebimento: '+e.message)}}
 async function registrarDespesa(id=null){
-  const editando=id?despesas.find(x=>String(x.id)===String(id)):null;
+  const editando=id?((window.__wrDespesas||[]).find(x=>String(x.id)===String(id))):null;
   if(id&&!editando){toast('Despesa não encontrada.');return}
   if(!(await ensureConnection()))return;
   const antigo=$('despesaModal');if(antigo)antigo.remove();
