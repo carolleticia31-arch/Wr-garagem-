@@ -707,7 +707,7 @@ async function abrirOSFinanceiro(id){
 async function financeiro(){
   if(!(await ensureConnection()))return;
   let despesas=[],recebimentosLedger=[];
-  try{let r=await sb.from('lancamentos_financeiros').select('*').eq('oficina_id',oficina.id).eq('tipo','despesa').order('data_lancamento',{ascending:false});if(r.error)throw r.error;despesas=r.data||[]}catch(e){console.warn(e.message)}
+  try{let r=await sb.from('lancamentos_financeiros').select('*').eq('oficina_id',oficina.id).eq('tipo','despesa').order('data_lancamento',{ascending:false});if(r.error)throw r.error;despesas=r.data||[];window.__wrDespesas=despesas}catch(e){console.warn(e.message)}
   try{let r=await sb.from('lancamentos_financeiros').select('*').eq('oficina_id',oficina.id).eq('tipo','recebimento').order('data_lancamento',{ascending:false}).order('created_at',{ascending:false});if(r.error)throw r.error;recebimentosLedger=r.data||[]}catch(e){console.warn(e.message)}
 
   const hoje=new Date();
@@ -838,20 +838,22 @@ async function financeiro(){
   <div class="panel financePartsResult" style="margin-top:14px"><div class="sectionTitle"><h3>🧾 Ainda a receber por categoria</h3><span class="muted">Saldo das OS não canceladas</span></div><div class="financeResultGrid"><div><span>🔩 Peças a receber</span><strong>${money(aReceberPecas)}</strong></div><div><span>🔧 Serviços a receber</span><strong>${money(aReceberServicos)}</strong></div><div class="result"><span>🧾 Total a receber</span><strong>${money(aReceberPecas+aReceberServicos)}</strong></div></div><div class="muted financeResultNote">Mostra o que ainda não foi recebido, separado entre peças e serviços.</div></div>
   <div class="quickGrid" style="margin-top:14px"><div class="panel"><div class="sectionTitle"><h3>🧾 Contas a receber</h3><span class="muted">${pendentes.length} pendência(s)</span></div><div class="tablewrap"><table><tr><th>OS</th><th>Cliente</th><th>Total</th><th>Recebido</th><th>Saldo</th><th>Vencimento</th><th></th></tr>${pendentes.map(o=>{let saldo=Math.max(0,Number(o.total||0)-Number(o.valor_pago||0)),v=o.vencimento&&new Date(o.vencimento+'T23:59:59')<hoje;return `<tr><td>${osLink(o)}</td><td>${esc(clienteNome(o))}</td><td>${money(o.total)}</td><td>${money(o.valor_pago)}</td><td>${money(saldo)}</td><td>${v?'<span class="dangerText">'+esc(o.vencimento)+'</span>':esc(o.vencimento||'—')}</td><td><button class="primary" onclick="registrarRecebimento('${o.id}')">Receber</button></td></tr>`}).join('')||escRowsEmpty(7,'Nenhuma conta em aberto.')}</table></div></div>
   <div class="panel"><div class="sectionTitle"><h3>📥 Últimos recebimentos</h3><span class="muted">${recebimentosLedger.length} lançamento(s)</span></div><div class="tablewrap"><table><tr><th>Data</th><th>OS</th><th>Cliente</th><th>Valor recebido</th><th>Forma</th><th>Status</th></tr>${recebimentosLedger.slice(0,12).map(l=>{const o=data.ordens.find(x=>x.id===l.os_id)||{};return `<tr><td>${esc(l.data_lancamento||'')}</td><td>${osLink(o.id?o:(l.os_id||''))}</td><td>${esc(clienteNome(o))}</td><td>${money(l.valor)}</td><td>${esc(formaRecebimento(l))}</td><td>${esc(o.status_pagamento||'Pago')}</td></tr>`}).join('')||escRowsEmpty(6,'Nenhum recebimento registrado.')}</table></div></div></div>
-  <div class="panel" style="margin-top:14px"><div class="sectionTitle"><h3>📤 Despesas</h3><span class="muted">${despesas.length} lançamento(s)</span></div><div class="tablewrap"><table><tr><th>Data</th><th>OS</th><th>Categoria</th><th>Descrição</th><th>Forma</th><th>Valor</th><th></th></tr>${despesas.slice(0,20).map(x=>{const o=x.os_id?data.ordens.find(o=>o.id===x.os_id):null;return `<tr><td>${esc(x.data_lancamento||'')}</td><td>${o?osLink(o):'—'}</td><td>${esc(x.categoria||'')}</td><td>${esc(x.descricao||'')}</td><td>${esc(x.forma_pagamento||'')}</td><td>${money(x.valor)}</td><td><button class="danger" onclick="excluirDespesa('${x.id}')">Excluir</button></td></tr>`}).join('')||escRowsEmpty(7,'Nenhuma despesa registrada.')}</table></div></div>`;
+  <div class="panel" style="margin-top:14px"><div class="sectionTitle"><h3>📤 Despesas</h3><span class="muted">${despesas.length} lançamento(s)</span></div><div class="tablewrap"><table><tr><th>Data</th><th>OS</th><th>Categoria</th><th>Descrição</th><th>Forma</th><th>Valor</th><th></th></tr>${despesas.slice(0,20).map(x=>{const o=x.os_id?data.ordens.find(o=>o.id===x.os_id):null;const dataExibida=x.data_precisao==='mes'?(x.data_lancamento||'').slice(0,7):esc(x.data_lancamento||'');return `<tr><td>${dataExibida}</td><td>${o?osLink(o):'—'}</td><td>${esc(x.categoria||'')}</td><td>${esc(x.descricao||'')}</td><td>${esc(x.forma_pagamento||'')}</td><td>${money(x.valor)}</td><td><button class="ghost" onclick="registrarDespesa('${x.id}')">Editar</button> <button class="danger" onclick="excluirDespesa('${x.id}')">Excluir</button></td></tr>`}).join('')||escRowsEmpty(7,'Nenhuma despesa registrada.')}</table></div></div>`;
 
   $('financeMesSelect').onchange=()=>{window.__wrFinanceiroMes=$('financeMesSelect').value;financeiro()};
   document.querySelectorAll('[data-fin-kpi]').forEach(el=>{el.onclick=()=>abrirDetalhes(el.dataset.finKpi)});
   document.querySelectorAll('[data-fin-month]').forEach(el=>{el.onclick=()=>{window.__wrFinanceiroMes=el.dataset.finMonth;financeiro()}});
   $('novoRecebimento').onclick=()=>{let id=prompt('Digite o número da OS para registrar recebimento (ex.: OS-00003):');if(!id)return;let n=String(id).replace(/[^0-9]/g,'');let o=data.ordens.find(x=>String(x.numero)===n||osLabel(x.numero)===String(id).toUpperCase());if(!o)return alert('OS não encontrada.');registrarRecebimento(o.id)};
-  $('novaDespesa').onclick=registrarDespesa;
+  $('novaDespesa').onclick=()=>registrarDespesa();
 }
 function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 async function registrarRecebimento(id){if(!(await ensureConnection()))return;const o=data.ordens.find(x=>x.id===id);if(!o)return toast('OS não encontrada.');const saldo=Math.max(0,Number(o.total||0)-Number(o.valor_pago||0));if(saldo<=0)return toast('Esta OS já está totalmente paga.');const raw=prompt(`Saldo da ${osLabel(o.numero)}: ${money(saldo)}\n\nInforme o valor recebido:`);if(raw===null)return;const valor=Number(String(raw).replace(',','.'));if(!Number.isFinite(valor)||valor<=0||valor>saldo)return alert('Informe um valor válido, até o saldo da OS.');const forma=prompt('Forma de pagamento:',o.forma_pagamento||'Pix')||o.forma_pagamento||'Outro';const novoPago=Number(o.valor_pago||0)+valor,status=novoPago>=Number(o.total||0)?'Pago':'Parcial';try{let r=await sb.rpc('registrar_recebimento_atomico_v1',{p_os_id:id,p_valor:valor,p_forma_pagamento:forma});if(r.error)throw r.error;data.ordens=await refresh('ordens_servico');toast('Recebimento registrado com sucesso!');financeiro()}catch(e){toast('Erro ao registrar recebimento: '+e.message)}}
-async function registrarDespesa(){
+async function registrarDespesa(id=null){
+  const editando=id?((window.__wrDespesas||[]).find(x=>String(x.id)===String(id))):null;
+  if(id&&!editando){toast('Despesa não encontrada.');return}
   if(!(await ensureConnection()))return;
   const antigo=$('despesaModal');if(antigo)antigo.remove();
-  const osOptions=data.ordens.slice().sort((a,b)=>Number(b.numero||0)-Number(a.numero||0)).map(o=>`<option value="${esc(o.id)}">${esc(osLabel(o.numero))} — ${esc(clienteNome(o))}</option>`).join('');
+  const osOptions=data.ordens.slice().sort((a,b)=>Number(b.numero||0)-Number(a.numero||0)).map(o=>`<option value="${esc(o.id)}">${esc(osLabel(o.numero))} — ${esc(data.clientes.find(c=>c.id===o.cliente_id)?.nome||'—')}</option>`).join('');
   const modal=document.createElement('div');modal.id='despesaModal';modal.className='modal';
   modal.innerHTML=`<div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="despesaTitulo">
     <h2 id="despesaTitulo">Registrar despesa</h2>
@@ -860,20 +862,26 @@ async function registrarDespesa(){
     <div class="field"><label for="despesaOS">Vincular à OS (opcional)</label><select id="despesaOS"><option value="">Nenhuma OS</option>${osOptions}</select></div>
     <div class="field"><label for="despesaDescricao">Descrição (opcional)</label><input id="despesaDescricao" type="text" placeholder="Detalhes da despesa"></div>
     <div class="field"><label for="despesaForma">Forma de pagamento</label><select id="despesaForma"><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option><option>Transferência</option><option>Boleto</option><option>Outro</option></select></div>
+    <div class="field"><label for="despesaPrecisao">Tipo de data</label><select id="despesaPrecisao"><option value="dia">Data completa</option><option value="mes">Somente mês/ano</option></select></div>
+    <div class="field"><label for="despesaData">Data da despesa</label><input id="despesaData" type="date" required></div>
     <p id="despesaErro" class="muted" role="status"></p>
     <div class="toolbar" style="margin-top:14px"><button class="primary" id="despesaSalvar">Salvar despesa</button><button class="ghost" id="despesaCancelar" type="button">Cancelar</button></div>
   </div>`;
   document.body.appendChild(modal);
   const fechar=()=>modal.remove();$('despesaCancelar').onclick=fechar;
   modal.addEventListener('click',e=>{if(e.target===modal)fechar()});
+  $('despesaPrecisao').onchange=()=>{$('despesaData').type=$('despesaPrecisao').value==='mes'?'month':'date';$('despesaData').value=''};
+  $('despesaData').value=editando?(editando.data_precisao==='mes'?(editando.data_lancamento||'').slice(0,7):(editando.data_lancamento||'')):todayISO();
+  if(editando){$('despesaPrecisao').value=editando.data_precisao||'dia';$('despesaData').type=$('despesaPrecisao').value==='mes'?'month':'date';$('despesaValor').value=String(editando.valor||'').replace('.',',');$('despesaCategoria').value=editando.categoria||'';$('despesaOS').value=editando.os_id||'';$('despesaDescricao').value=editando.descricao||'';$('despesaForma').value=editando.forma_pagamento||'';$('despesaSalvar').textContent='Salvar alterações'}
   $('despesaValor').focus();
   $('despesaSalvar').onclick=async()=>{
     const valor=Number(String($('despesaValor').value).trim().replace(/\s/g,'').replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
-    const categoria=$('despesaCategoria').value,descricao=$('despesaDescricao').value.trim(),forma=$('despesaForma').value,osId=$('despesaOS').value||null;
+    const categoria=$('despesaCategoria').value,descricao=$('despesaDescricao').value.trim(),forma=$('despesaForma').value,osId=$('despesaOS').value||null,precisao=$('despesaPrecisao').value,dataInformada=$('despesaData').value,dataLancamento=precisao==='mes'?dataInformada+'-01':dataInformada;
     if(!Number.isFinite(valor)||valor<=0){$('despesaErro').textContent='Informe um valor válido maior que zero.';return}
     if(!categoria){$('despesaErro').textContent='Selecione uma categoria.';$('despesaCategoria').focus();return}
+    if(!dataInformada){$('despesaErro').textContent='Informe a data ou o mês/ano da despesa.';$('despesaData').focus();return}
     $('despesaSalvar').disabled=true;$('despesaErro').textContent='Salvando despesa…';
-    try{const r=await sb.from('lancamentos_financeiros').insert({oficina_id:oficina.id,tipo:'despesa',valor,data_lancamento:todayISO(),forma_pagamento:forma,categoria,descricao,os_id:osId});if(r.error)throw r.error;fechar();toast('Despesa registrada!');financeiro()}
+    try{const dados={valor,data_lancamento:dataLancamento,data_precisao:precisao,forma_pagamento:forma,categoria,descricao,os_id:osId};const r=editando?await sb.from('lancamentos_financeiros').update(dados).eq('id',editando.id).eq('oficina_id',oficina.id):await sb.from('lancamentos_financeiros').insert({...dados,oficina_id:oficina.id,tipo:'despesa'});if(r.error)throw r.error;fechar();toast(editando?'Despesa atualizada!':'Despesa registrada!');financeiro()}
     catch(e){$('despesaErro').textContent='Erro ao registrar despesa: '+(e.message||e);$('despesaSalvar').disabled=false}
   };
 }
