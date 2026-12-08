@@ -853,7 +853,7 @@ async function registrarDespesa(id=null){
   if(id&&!editando){toast('Despesa não encontrada.');return}
   if(!(await ensureConnection()))return;
   const antigo=$('despesaModal');if(antigo)antigo.remove();
-  const osOptions=data.ordens.slice().sort((a,b)=>Number(b.numero||0)-Number(a.numero||0)).map(o=>`<option value="${esc(o.id)}">${esc(osLabel(o.numero))} — ${esc(clienteNome(o))}</option>`).join('');
+  const osOptions=data.ordens.slice().sort((a,b)=>Number(b.numero||0)-Number(a.numero||0)).map(o=>`<option value="${esc(o.id)}">${esc(osLabel(o.numero))} — ${esc(data.clientes.find(c=>c.id===o.cliente_id)?.nome||'—')}</option>`).join('');
   const modal=document.createElement('div');modal.id='despesaModal';modal.className='modal';
   modal.innerHTML=`<div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="despesaTitulo">
     <h2 id="despesaTitulo">Registrar despesa</h2>
