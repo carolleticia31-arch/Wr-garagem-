@@ -860,20 +860,25 @@ async function registrarDespesa(){
     <div class="field"><label for="despesaOS">Vincular à OS (opcional)</label><select id="despesaOS"><option value="">Nenhuma OS</option>${osOptions}</select></div>
     <div class="field"><label for="despesaDescricao">Descrição (opcional)</label><input id="despesaDescricao" type="text" placeholder="Detalhes da despesa"></div>
     <div class="field"><label for="despesaForma">Forma de pagamento</label><select id="despesaForma"><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option><option>Transferência</option><option>Boleto</option><option>Outro</option></select></div>
+    <div class="field"><label for="despesaPrecisao">Tipo de data</label><select id="despesaPrecisao"><option value="dia">Data completa</option><option value="mes">Somente mês/ano</option></select></div>
+    <div class="field"><label for="despesaData">Data da despesa</label><input id="despesaData" type="date" required></div>
     <p id="despesaErro" class="muted" role="status"></p>
     <div class="toolbar" style="margin-top:14px"><button class="primary" id="despesaSalvar">Salvar despesa</button><button class="ghost" id="despesaCancelar" type="button">Cancelar</button></div>
   </div>`;
   document.body.appendChild(modal);
   const fechar=()=>modal.remove();$('despesaCancelar').onclick=fechar;
   modal.addEventListener('click',e=>{if(e.target===modal)fechar()});
+  $('despesaPrecisao').onchange=()=>{$('despesaData').type=$('despesaPrecisao').value==='mes'?'month':'date';$('despesaData').value=''};
+  $('despesaData').value=todayISO();
   $('despesaValor').focus();
   $('despesaSalvar').onclick=async()=>{
     const valor=Number(String($('despesaValor').value).trim().replace(/\s/g,'').replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
-    const categoria=$('despesaCategoria').value,descricao=$('despesaDescricao').value.trim(),forma=$('despesaForma').value,osId=$('despesaOS').value||null;
+    const categoria=$('despesaCategoria').value,descricao=$('despesaDescricao').value.trim(),forma=$('despesaForma').value,osId=$('despesaOS').value||null,precisao=$('despesaPrecisao').value,dataInformada=$('despesaData').value,dataLancamento=precisao==='mes'?dataInformada+'-01':dataInformada;
     if(!Number.isFinite(valor)||valor<=0){$('despesaErro').textContent='Informe um valor válido maior que zero.';return}
     if(!categoria){$('despesaErro').textContent='Selecione uma categoria.';$('despesaCategoria').focus();return}
+    if(!dataInformada){$('despesaErro').textContent='Informe a data ou o mês/ano da despesa.';$('despesaData').focus();return}
     $('despesaSalvar').disabled=true;$('despesaErro').textContent='Salvando despesa…';
-    try{const r=await sb.from('lancamentos_financeiros').insert({oficina_id:oficina.id,tipo:'despesa',valor,data_lancamento:todayISO(),forma_pagamento:forma,categoria,descricao,os_id:osId});if(r.error)throw r.error;fechar();toast('Despesa registrada!');financeiro()}
+    try{const r=await sb.from('lancamentos_financeiros').insert({oficina_id:oficina.id,tipo:'despesa',valor,data_lancamento:dataLancamento,data_precisao:precisao,forma_pagamento:forma,categoria,descricao,os_id:osId});if(r.error)throw r.error;fechar();toast('Despesa registrada!');financeiro()}
     catch(e){$('despesaErro').textContent='Erro ao registrar despesa: '+(e.message||e);$('despesaSalvar').disabled=false}
   };
 }
