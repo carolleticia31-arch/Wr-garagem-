@@ -431,9 +431,34 @@ main{max-width:none!important;padding:30px 34px 40px!important}
 .vehicleLabelHint{font-size:12px;color:var(--muted);margin:8px 0 14px}
 @media(max-width:520px){.vehicleLabelGrid{grid-template-columns:1fr}}
 </style>
+
+<style id="wr-header-restored-final">
+/* Cabeçalho restaurado: usa a logo oficial em alta resolução, sem alterar outras telas. */
+header{height:86px!important;padding:0 18px!important}
+header .brand{display:flex!important;align-items:center!important;gap:14px!important;min-width:0}
+header .headerLogo{display:block!important;width:238px!important;height:72px!important;max-width:min(62vw,238px)!important;object-fit:contain!important;object-position:left center!important}
+header .brand>div{display:none!important}
+header .userbar{flex:none!important;gap:10px!important}
+@media(max-width:800px){
+  header{height:82px!important;padding:0 12px!important}
+  .wrap{min-height:calc(100vh - 82px)!important}
+  nav#nav{top:82px!important}
+  #mobileMenuOverlay{inset:82px 0 0!important}
+  header .brand{gap:10px!important}
+  header .headerLogo{width:205px!important;height:66px!important;max-width:calc(100vw - 155px)!important}
+  header .userbar span{display:none!important}
+  header .userbar .ghost{min-height:42px!important;padding:8px 12px!important}
+}
+@media(max-width:380px){
+  header .headerLogo{width:175px!important;height:60px!important;max-width:calc(100vw - 145px)!important}
+  header{padding:0 9px!important}
+  header .brand{gap:7px!important}
+  header .userbar .ghost{padding:7px 9px!important}
+}
+</style>
 </head>
 <body>
-<header><div class="brand"><button id="mobileMenuBtn" class="noPrint" aria-label="Abrir menu"><span>☰</span></button><img class="headerLogo" src="wr_garagem_logo_alta_resolucao.png" alt="Logo WR Garagem"><div><h1>WR Garagem</h1><small id="today"></small></div></div><div class="userbar"><span id="userEmail" class="muted"></span><button class="ghost noPrint" id="logoutBtn">Sair</button></div></header>
+<header><div class="brand"><button id="mobileMenuBtn" class="noPrint" aria-label="Abrir menu"><span>☰</span></button><img class="headerLogo" src="wr_garagem_logo_alta_resolucao.png?v=20261208" alt="Logo WR Garagem"><div><h1>WR Garagem</h1><small id="today"></small></div></div><div class="userbar"><span id="userEmail" class="muted"></span><button class="ghost noPrint" id="logoutBtn">Sair</button></div></header>
 <div id="mobileMenuOverlay" class="noPrint"></div>
 <div class="wrap"><nav id="nav" class="noPrint">
 <div class="navSection">Operação</div><button data-page="dashboard" class="active">📊 Início</button><button data-page="os">🔧 Ordens de Serviço</button><button data-page="historico">📋 Histórico</button><button data-page="whatsapp">💬 WhatsApp</button>
