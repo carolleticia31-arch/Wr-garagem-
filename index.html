@@ -1078,10 +1078,6 @@ async function excluirOS(id){
   const q=await sb.from('ordens_servico').select('id,numero,status,clientes(nome)').eq('id',id).eq('oficina_id',oficina.id).single();
   if(q.error)return toast('Erro ao localizar OS: '+q.error.message);
   const o=q.data;
-  const nome=o.clientes?.nome||'cliente não informado';
-  if(!confirm(`Excluir definitivamente a ${osLabel(o.numero)} de ${nome}?\n\nEsta ação remove a OS e seus itens do sistema. Não pode ser desfeita.`))return;
-  const conf=prompt(`Para confirmar, digite o número da OS: ${osLabel(o.numero)}`);
-  if(String(conf||'').trim()!==String(osLabel(o.numero)))return toast('Exclusão cancelada.');
   try{
     const tables=[['nfs_e','os_id'],['fotos_os','os_id'],['os_pecas','os_id'],['os_servicos','os_id']];
     for(const [table,col] of tables){const r=await sb.from(table).delete().eq(col,id);if(r.error && !String(r.error.message||'').toLowerCase().includes('does not exist'))throw r.error;}
